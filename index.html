@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome | Guvi Task</title>
+  <meta name="description" content="Welcome to Guvi Task App. Redirecting you to the right page." />
+</head>
+<body>
+  <script>
+    // Auto-redirect based on localStorage session
+    const token = localStorage.getItem('authToken');
+    if (token) {
+      window.location.href = 'profile.html';
+    } else {
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

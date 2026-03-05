@@ -1,0 +1,11 @@
+{
+  "name": "guvi/task-app",
+  "description": "Guvi Task – Register/Login/Profile PHP backend",
+  "require": {
+    "mongodb/mongodb": "^1.18",
+    "predis/predis":   "^2.2"
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}

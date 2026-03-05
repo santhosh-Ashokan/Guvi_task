@@ -1,0 +1,297 @@
+/* ============================================================
+   style.css – Custom styles for Guvi Task App
+   Uses Bootstrap 5 as base; this file adds theming & polish
+   ============================================================ */
+
+/* ── Google Font ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  --primary:        #6c63ff;
+  --primary-dark:   #5a52e0;
+  --primary-light:  #e8e6ff;
+  --accent:         #ff6584;
+  --success:        #22c55e;
+  --bg-auth:        #f0f0f7;
+  --bg-profile:     #f4f6fb;
+  --card-radius:    16px;
+  --transition:     0.25s ease;
+  --shadow-sm:      0 4px 16px rgba(108,99,255,0.10);
+  --shadow-md:      0 8px 32px rgba(108,99,255,0.18);
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Auth Pages (register / login) ──────────────────────── */
+.auth-body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6c63ff 0%, #3b37c8 50%, #ff6584 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-card {
+  border: none;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  animation: slideUp 0.4s ease both;
+}
+
+/* Auth gradient header bar */
+.auth-header {
+  background: linear-gradient(135deg, #6c63ff, #3b37c8);
+  color: #fff;
+  padding: 32px 24px 24px;
+}
+
+.auth-logo {
+  width: 64px;
+  height: 64px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-size: 28px;
+  backdrop-filter: blur(4px);
+}
+
+.auth-header .text-muted {
+  color: rgba(255,255,255,0.65) !important;
+}
+
+/* ── Primary Button ──────────────────────────────────────── */
+.btn-primary-custom {
+  background: linear-gradient(135deg, #6c63ff, #3b37c8);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  color: #fff;
+}
+
+.btn-primary-custom:active {
+  transform: translateY(0);
+}
+
+/* ── Input Group ─────────────────────────────────────────── */
+.input-group-text {
+  background: var(--primary-light);
+  border-color: #dee2e6;
+  color: var(--primary);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+}
+
+/* ── Password Toggle Button ──────────────────────────────── */
+.toggle-pw {
+  border-color: #dee2e6;
+  color: #6c757d;
+  transition: color var(--transition);
+}
+.toggle-pw:hover { color: var(--primary); }
+
+/* ── Auth Link ───────────────────────────────────────────── */
+.auth-link {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.auth-link:hover { color: var(--primary-dark); text-decoration: underline; }
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider {
+  position: relative;
+  text-align: center;
+  color: #adb5bd;
+  font-size: 0.75rem;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 42%;
+  height: 1px;
+  background: #dee2e6;
+}
+.divider::before { left: 0; }
+.divider::after  { right: 0; }
+.divider span { background: #fff; padding: 0 10px; }
+
+/* ── Profile Page ────────────────────────────────────────── */
+.profile-body {
+  background: var(--bg-profile);
+  min-height: 100vh;
+}
+
+/* Navbar */
+.profile-navbar {
+  background: linear-gradient(135deg, #6c63ff, #3b37c8);
+  padding: 14px 0;
+  box-shadow: 0 2px 12px rgba(108,99,255,0.25);
+}
+
+.profile-navbar .navbar-brand {
+  color: #fff;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+/* Profile Hero Card */
+.profile-hero {
+  border: none;
+  border-radius: var(--card-radius);
+  background: linear-gradient(135deg, #fff 60%, var(--primary-light) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+/* Avatar circle */
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  min-width: 80px;
+  background: linear-gradient(135deg, #6c63ff, #ff6584);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Section header inside profile cards */
+.profile-section-header {
+  background: linear-gradient(90deg, var(--primary-light), #fff);
+  border-bottom: 2px solid var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 14px 20px;
+  border-radius: var(--card-radius) var(--card-radius) 0 0 !important;
+}
+
+/* Profile field rows */
+.profile-field { padding: 4px 0; }
+
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #6c757d;
+  margin-bottom: 2px;
+}
+
+.field-value {
+  font-size: 0.97rem;
+  color: #212529;
+  font-weight: 500;
+  min-height: 24px;
+  padding: 2px 0;
+  border-bottom: 1px dashed transparent;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.field-value.empty-value {
+  color: #adb5bd;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Profile input fields (hidden until edit mode) */
+.profile-input {
+  border-radius: 8px;
+  border-color: #dee2e6;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.profile-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.12);
+}
+
+/* Custom badge */
+.badge-custom {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.73rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ── Toast Notifications ─────────────────────────────────── */
+.toast-custom {
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  min-width: 280px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-md);
+}
+
+.toast-success { background: rgba(34,197,94,0.95); color: #fff; }
+.toast-error   { background: rgba(239,68,68,0.95);  color: #fff; }
+.toast-info    { background: rgba(108,99,255,0.95);  color: #fff; }
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#profileContent {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* ── Responsive tweaks ───────────────────────────────────── */
+@media (max-width: 576px) {
+  .profile-hero .card-body {
+    flex-direction: column;
+    text-align: center;
+  }
+  .profile-hero .ms-auto {
+    margin: 0 auto !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .auth-logo { width: 56px; height: 56px; font-size: 24px; }
+}
